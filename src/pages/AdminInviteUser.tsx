@@ -56,7 +56,7 @@ const AdminInviteUser = () => {
       <PageHeader
         title="Invite user"
         subtitle="Invite a user by email and give them a role on a provider or a prefix"
-        className="mb-6"
+        className="mb-4"
       />
 
       <InviteUserForm

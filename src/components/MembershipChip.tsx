@@ -2,24 +2,28 @@ import { XMarkIcon } from '@heroicons/react/16/solid'
 import Badge from '@/components/Badge'
 import IconButton from '@/components/IconButton'
 
+const toneClasses = {
+  brand: 'bg-brand-muted text-brand-strong',
+  neutral: 'bg-surface-strong text-body',
+}
+
 interface MembershipChipProps {
   resource?: string
   role: string
+  tone?: keyof typeof toneClasses
   onRevoke?: () => void
 }
 
-const MembershipChip = ({ resource, role, onRevoke }: MembershipChipProps) => {
+const MembershipChip = ({
+  resource,
+  role,
+  tone = resource ? 'brand' : 'neutral',
+  onRevoke,
+}: MembershipChipProps) => {
   const text = resource ? `${resource} · ${role}` : role
 
   return (
-    <Badge
-      size="xs"
-      className={`max-w-full ${
-        resource
-          ? 'bg-brand-muted text-brand-strong'
-          : 'bg-surface-strong text-body'
-      }`}
-    >
+    <Badge size="xs" className={`max-w-full ${toneClasses[tone]}`}>
       <span className="flex min-w-0 items-center gap-1" title={text}>
         {resource && (
           <>

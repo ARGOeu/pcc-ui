@@ -4,6 +4,7 @@ import {
   LinkIcon,
   PencilSquareIcon,
   TrashIcon,
+  UsersIcon,
 } from '@heroicons/react/16/solid'
 import { UserCog } from 'lucide-react'
 import { usePermissions } from '@/auth/usePermissions'
@@ -99,6 +100,14 @@ const PrefixesTable = ({
                     icon={<UserCog className="size-4 md:size-5" />}
                     label="Manage accounts"
                     href={`/providers/${prefix.provider_id}/prefixes/${prefix.id}/accounts`}
+                    className={`${actionButtonClass} tooltip-end`}
+                  />
+                )}
+                {isAllowedOn('prefix.members', prefix) && (
+                  <IconButton
+                    icon={<UsersIcon className="size-4 md:size-5" />}
+                    label="Members"
+                    href={`/providers/${prefix.provider_id}/prefixes/${prefix.id}/members`}
                     className={`${actionButtonClass} tooltip-end`}
                   />
                 )}

@@ -49,7 +49,7 @@ const InviteUser = () => {
             : 'Back to prefix details',
           to: detailsPath,
         }}
-        className="mb-6"
+        className="mb-4"
       />
 
       {isPrefixLoading ? (

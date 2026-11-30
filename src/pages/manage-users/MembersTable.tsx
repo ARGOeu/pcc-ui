@@ -5,11 +5,12 @@ import {
   PROVIDER_RESOURCE,
   SUPER_ADMIN_ROLE,
 } from '@/auth/roles'
-import DataTable, { thBase, tdBase } from '@/components/DataTable'
+import DataTable, { tdBase } from '@/components/DataTable'
+import MemberIdentityCells from '@/components/MemberIdentityCells'
+import MembershipChip from '@/components/MembershipChip'
+import MembersTableHead, { columnGap } from '@/components/MembersTableHead'
 import formatMembershipResource from '@/utils/formatMembershipResource'
-import getMemberUsername from '@/utils/getMemberUsername'
 import getRolePreferredName from '@/utils/getRolePreferredName'
-import MembershipChip from './MembershipChip'
 import type { Member, MembershipToRevoke } from '@/types/members'
 
 const groupOrder = [SUPER_ADMIN_ROLE, PROVIDER_RESOURCE, PREFIX_RESOURCE]
@@ -28,10 +29,13 @@ const getRoleAssignments = (member: Member): MembershipToRevoke[] =>
         .sort((a, b) =>
           a.name.localeCompare(b.name, undefined, { numeric: true }),
         )
-        .map((membership) => ({ member, group, membership })),
+        .map(({ name, role }) => ({
+          member,
+          group,
+          resourceId: name,
+          role,
+        })),
     )
-
-const columnGap = 'pl-8!'
 
 interface MembersTableProps {
   members: Member[]
@@ -47,17 +51,7 @@ const MembersTable = ({ members, onRevoke }: MembersTableProps) => {
       emptyMessage="No users found"
       emptyColSpan={5}
       tableClassName="min-w-225"
-      header={
-        <thead className="bg-gray-100">
-          <tr>
-            <th className={`${thBase} w-1/8`}>Username</th>
-            <th className={`${thBase} ${columnGap} w-1/8`}>First name</th>
-            <th className={`${thBase} ${columnGap} w-1/8`}>Last name</th>
-            <th className={`${thBase} ${columnGap} w-1/6`}>Email</th>
-            <th className={`${thBase} ${columnGap}`}>Roles</th>
-          </tr>
-        </thead>
-      }
+      header={<MembersTableHead />}
     >
       <tbody className="divide-y divide-gray-100">
         {members.map((member) => {
@@ -65,41 +59,19 @@ const MembersTable = ({ members, onRevoke }: MembersTableProps) => {
 
           return (
             <tr key={member.id} className="hover:bg-surface-muted">
-              <td
-                className={`${tdBase} font-medium text-foreground`}
-                title={member.username}
-              >
-                {getMemberUsername(member)
-                  .split(/(?=@)/)
-                  .map((part) => (
-                    <span key={part} className="inline-block">
-                      {part}
-                    </span>
-                  ))}
-              </td>
-              <td className={`${tdBase} ${columnGap} whitespace-nowrap`}>
-                {member.firstName}
-              </td>
-              <td className={`${tdBase} ${columnGap} whitespace-nowrap`}>
-                {member.lastName}
-              </td>
-              <td
-                className={`${tdBase} ${columnGap} text-muted whitespace-nowrap`}
-              >
-                {member.email}
-              </td>
+              <MemberIdentityCells member={member} />
               <td className={`${tdBase} ${columnGap}`}>
                 {roleAssignments.length ? (
                   <div className="flex flex-wrap gap-1.5">
                     {roleAssignments.map((assignment) => {
-                      const { group, membership } = assignment
-                      const canRevoke = membership.role !== SUPER_ADMIN_ROLE
+                      const { group, resourceId, role } = assignment
+                      const canRevoke = role !== SUPER_ADMIN_ROLE
 
                       return (
                         <MembershipChip
-                          key={`${group}-${membership.name}-${membership.role}`}
-                          resource={formatMembershipResource(group, membership)}
-                          role={getRolePreferredName(roles, membership.role)}
+                          key={`${group}-${resourceId}-${role}`}
+                          resource={formatMembershipResource(group, resourceId)}
+                          role={getRolePreferredName(roles, role)}
                           onRevoke={
                             canRevoke ? () => onRevoke(assignment) : undefined
                           }

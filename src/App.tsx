@@ -32,6 +32,7 @@ import InvitationReview from '@/pages/InvitationReview'
 import AdminInviteUser from '@/pages/AdminInviteUser'
 import Invitations from '@/pages/invitations'
 import ManageUsers from '@/pages/manage-users'
+import ResourceMembers from '@/pages/resource-members'
 import InviteProviderUser from '@/pages/providers/InviteProviderUser'
 import { AuthProvider } from '@/auth/AuthProvider'
 import { HandleAccessProvider } from '@/auth/HandleAccessProvider'
@@ -100,6 +101,10 @@ const App = () => {
                   element={<InviteUser />}
                 />
                 <Route
+                  path="providers/:providerId/prefixes/:id/members"
+                  element={<ResourceMembers />}
+                />
+                <Route
                   path="providers/:providerId/prefixes/:id/accounts"
                   element={<Accounts />}
                 />
@@ -137,6 +142,10 @@ const App = () => {
                 <Route
                   path="providers/:providerId/invite"
                   element={<InviteProviderUser />}
+                />
+                <Route
+                  path="providers/:providerId/members"
+                  element={<ResourceMembers />}
                 />
                 <Route path="requests" element={<Requests />} />
                 <Route path="requests/add" element={<CreateRequest />} />

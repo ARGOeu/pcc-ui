@@ -58,6 +58,17 @@ const PrefixDetails = () => {
       >
         {prefix && (
           <div className="flex items-center gap-4">
+            {isAllowed('prefix.members', {
+              providerId,
+              prefixId: prefix.id,
+            }) && (
+              <Button
+                variant="outline-primary"
+                href={`/providers/${providerId}/prefixes/${prefix.id}/members`}
+              >
+                Members
+              </Button>
+            )}
             {isAllowed('prefix.invite', {
               providerId,
               prefixId: prefix.id,

@@ -9,8 +9,8 @@ import SelectDropdown from '@/components/SelectDropdown'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import ErrorDisplay from '@/components/ErrorDisplay'
 import Pagination from '@/components/Pagination'
+import RevokeRoleDialog from '@/components/RevokeRoleDialog'
 import MembersTable from './MembersTable'
-import RevokeRoleDialog from './RevokeRoleDialog'
 import type { SelectOption } from '@/components/SelectDropdown'
 import type { MembershipToRevoke } from '@/types/members'
 
@@ -70,7 +70,8 @@ const ManageUsers = () => {
   }
 
   const handleRevoked = ({ member }: MembershipToRevoke) => {
-    const shownRoles = Object.values(member.memberships).flat().length
+    const revoked = data?.content.find(({ id }) => id === member.id)
+    const shownRoles = Object.values(revoked?.memberships ?? {}).flat().length
     if (data?.content.length === 1 && shownRoles === 1 && currentPage > 1) {
       setCurrentPage((prev) => prev - 1)
     }

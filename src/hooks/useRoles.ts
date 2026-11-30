@@ -91,6 +91,7 @@ export const useRevokeRoleMutation = () => {
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['members'] })
+      void queryClient.invalidateQueries({ queryKey: ['user-profile'] })
     },
     onError: (error) => {
       console.error('Role revoke error:', error)

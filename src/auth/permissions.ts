@@ -5,10 +5,14 @@ export type Permission =
   | 'provider.edit'
   | 'provider.delete'
   | 'provider.invite'
+  | 'provider.members'
+  | 'provider.members.revoke'
   | 'prefix.create'
   | 'prefix.edit'
   | 'prefix.delete'
   | 'prefix.invite'
+  | 'prefix.members'
+  | 'prefix.members.revoke'
   | 'prefix.statistics'
   | 'account.manage'
   | 'handle.create'
@@ -27,10 +31,14 @@ export const permissionPolicy: Record<Permission, RoleLevel[]> = {
   'provider.edit': ['providerAdmin'],
   'provider.delete': [],
   'provider.invite': ['providerAdmin'],
+  'provider.members': ['providerAdmin'],
+  'provider.members.revoke': ['providerAdmin'],
   'prefix.create': ['providerAdmin'],
   'prefix.edit': ['providerAdmin', 'prefixAdmin'],
   'prefix.delete': ['providerAdmin'],
   'prefix.invite': ['providerAdmin', 'prefixAdmin'],
+  'prefix.members': ['providerAdmin', 'prefixAdmin', 'prefixMember'],
+  'prefix.members.revoke': ['providerAdmin', 'prefixAdmin'],
   'prefix.statistics': ['providerAdmin', 'prefixAdmin'],
   'account.manage': ['providerAdmin', 'prefixAdmin'],
   'handle.create': ['providerAdmin', 'prefixAdmin', 'prefixMember'],
