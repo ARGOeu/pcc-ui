@@ -1,8 +1,10 @@
-import type { Membership } from '@/types/profile'
-
 const formatMembershipResource = (
   group: string,
-  { name }: Membership,
-): string | undefined => (name === group ? undefined : `${group} ${name}`)
+  resourceId: string,
+  resourceName?: string | null,
+): string | undefined =>
+  resourceId === group
+    ? undefined
+    : `${group} ${resourceName?.trim() ? resourceName.trim() : resourceId}`
 
 export default formatMembershipResource

@@ -41,7 +41,7 @@ const InviteProviderUser = () => {
           </>
         }
         navigateTo={{ label: 'Back to providers', to: providersPath }}
-        className="mb-6"
+        className="mb-4"
       />
 
       {isProviderLoading ? (

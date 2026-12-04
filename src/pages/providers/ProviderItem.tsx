@@ -2,6 +2,7 @@ import {
   PencilSquareIcon,
   TrashIcon,
   UserPlusIcon,
+  UsersIcon,
 } from '@heroicons/react/16/solid'
 import { usePermissions } from '@/auth/usePermissions'
 import Badge from '@/components/Badge'
@@ -70,6 +71,14 @@ const ProviderItem = ({ provider, onDelete }: ProviderItemProps) => {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1">
+            {isAllowed('provider.members', { providerId: provider.id }) && (
+              <IconButton
+                icon={<UsersIcon className="size-4" />}
+                label="Members"
+                href={`/providers/${provider.id}/members`}
+                className="tooltip-left text-muted hover:bg-surface-strong p-1!"
+              />
+            )}
             {isAllowed('provider.invite', { providerId: provider.id }) && (
               <IconButton
                 icon={<UserPlusIcon className="size-4" />}

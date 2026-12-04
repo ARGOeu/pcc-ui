@@ -5,6 +5,7 @@ interface ErrorDisplayProps {
   error: Error | { message: string } | string
   context?: string
   forbiddenMessage?: string
+  notFoundMessage?: string
 }
 
 const MAX_MESSAGE_LENGTH = 300
@@ -13,6 +14,7 @@ const ErrorDisplay = ({
   error,
   context = 'data',
   forbiddenMessage,
+  notFoundMessage,
 }: ErrorDisplayProps) => {
   const isForbidden =
     typeof error === 'object' &&
@@ -20,6 +22,11 @@ const ErrorDisplay = ({
     error.forbidden === true
   if (forbiddenMessage && isForbidden) {
     return <EmptyState message={forbiddenMessage} />
+  }
+  const isNotFound =
+    typeof error === 'object' && 'notFound' in error && error.notFound === true
+  if (notFoundMessage && isNotFound) {
+    return <EmptyState message={notFoundMessage} />
   }
 
   const errorMessage =

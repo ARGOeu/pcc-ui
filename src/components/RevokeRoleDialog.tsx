@@ -2,23 +2,20 @@ import { useGetRoles, useRevokeRoleMutation } from '@/hooks/useRoles'
 import { toast } from 'sonner'
 import ConfirmDialog from '@/components/ConfirmDialog'
 import formatMembershipResource from '@/utils/formatMembershipResource'
-import getMemberUsername from '@/utils/getMemberUsername'
+import getMemberName from '@/utils/getMemberName'
 import getRolePreferredName from '@/utils/getRolePreferredName'
-import type { Member, MembershipToRevoke } from '@/types/members'
+import type { MembershipToRevoke } from '@/types/members'
 import type { RevokeRoleRequest } from '@/types/roles'
-
-const getMemberName = (member: Member): string =>
-  [member.firstName, member.lastName].filter(Boolean).join(' ') ||
-  getMemberUsername(member)
 
 const buildRevokeRequest = ({
   member,
   group,
-  membership,
+  resourceId,
+  role,
 }: MembershipToRevoke): RevokeRoleRequest => ({
   api_resource: group,
-  resource_id: membership.name,
-  role: membership.role,
+  resource_id: resourceId,
+  role,
   member_id: member.id,
 })
 
@@ -53,7 +50,12 @@ const RevokeRoleDialog = ({
   }
 
   const resource =
-    target && formatMembershipResource(target.group, target.membership)
+    target &&
+    formatMembershipResource(
+      target.group,
+      target.resourceId,
+      target.resourceName,
+    )
 
   return (
     <ConfirmDialog
@@ -64,7 +66,7 @@ const RevokeRoleDialog = ({
           <>
             Are you sure you want to revoke the role{' '}
             <strong>
-              {getRolePreferredName(roles, target.membership.role)}
+              {getRolePreferredName(roles, target.role, target.roleDisplayName)}
             </strong>
             {resource && (
               <>
